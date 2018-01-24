@@ -21,5 +21,11 @@ Functional data was slice time corrected using AFNI [10] and motion corrected us
 Three tissue classes were extracted from T1w images using FSL FAST v5.0.9 [16]. Voxels from cerebrospinal fluid and white matter were used to create a mask in turn used to extract physiological noise regressors using aCompCor [17]. Mask was eroded and limited to subcortical regions to limit overlap with gray matter, six principal components were estimated. Frame-wise displacement [18] was calculated for each functional run using Nipype implementation. ICA-based Automatic Removal Of Motion Artifacts (AROMA) was used to generate aggressive noise regressors as well as creating a variant of data that was non-aggressively denoised [19].
 For more details of the pipeline see https://fmriprep.readthedocs.io/en/latest/workflows.html.
 
+## fMRI denoising
+When fmriprep completes, it generates a file called `confounds.tsv`.
+We used the denoiser package (`https://github.com/arielletambini/denoiser`) to clean the data.
+A simple bash wrapper script (`denoise.sh`) runs the denoiser package tools for each subject.
+Specifically, in this sample we scrubbed the data for 10 fmriprep confounds: CSF, White Matter, stdDVARS, Framewise Displacement, and 6 motion parameters (rotations & translations in directions X, Y, and Z).
+
 ## First-level GLM analysis
 ## Higher-level GLM analysis
