@@ -11,9 +11,35 @@ Subjects with poor fMRI data:
 Subjects completed 2 runs each with 42 trials. During the trial, participants chose between receiving a smaller-sooner and a larger-later monetary reward.
 
 # **Behavioral Data Analysis workflow**
+
+##Raw data prep 
 Since the task was original written in E-Prime, data preparation required initial manual manipulation.
 Although data provided was already in wide format, the script `eprime_long2wide.sh` can be used to convert each subject's E-Prime .txt output file.  
 
+Manually, we created a new csv file for each subject with the following columns (in order):
+- onset, duration, response_time, vS, vL, dS, dL, dDiff, choice, no_resp
+vS and vL represent the value of the smaller-sooner and larger-later rewards along with their delays dS and DL, respectively. The variable dDiff represents the delay difference. The variable "choice" is coded as `7` for the smaller-sooner option (which always appeared on the left side of the screen) and `8` for the larger-later option (which always appeared on the right side of the screen). CSV files were named as ${subjID}_${runNum} (ex. `2001_01` represents subject 2001, run 1. 
+
+##Hyperbolic discounting model-fitting
+We ran an in-lab script `discounting_Hyperbolic.py` to find the best fitting K values for the function SV=A/(1+kD) and a softmax function (m) decision slope. K and m values were initialized randomly from uniform distributions (both between 0 and 1). The function scipy function `fmin` was used minimize the negative log-likelihood. For each subject, we get an output value for k, m, log-likelihood, and BIC.
+
+Next, we made a copy of each subject's behavioral csv file in a new directory. We manually copied each subject's k value from the discounting function output file to their new copied behavioral csv file so that each subject has a column `k` with a single value for every trial.
+
+##Calculating Subjective Value
+The script `calculate_sv.py` was run on these new behavioral data csv files. The script reads line-by line, the choice & value information and uses the k value estimated to generate columns for the following subjective value parameters: SV_SS (smaller-sooner), SV_LL (larger-later), SV_sum, and SV_diff. In addition, it creates a column for SV of the chosen and unchosen options.
+
+The output of these files are appended with `_with_SV_parameters.csv` (ex. `2001_01.csv` becomes `2001_01_with_SV_parameters.csv`
+
+##Making files BIDS & FSL friendly
+We ran the script `makeEVs.sh` to make event files for FSL to use. This is a wrapper script for Tom Nichol's script `BIDSto3col.sh` (https://github.com/INCF/bidsutils/blob/master/BIDSto3col/BIDSto3col.sh). Just before the wrapper script runs the `BIDSto3col.sh` function, it copies & converts the csv to BIDS-friendly TSV file format.
+
+Within the script, we specified which of the SV parameters to create FSL ev.txt and ev_pmod.txt files for parametric modulation.
+
+### Side note on onset timing adjustment
+After initial runs and timeseries visualization, we determined that peak BOLD signal change in the medial prefrontal cortex was not at stimulus onset, rather when the choice was made. For this reason, we created new ev.txt files for FSL using the script `adjust_ev_timing.py`. This script sets the new onset to be the onset+duration (as the duration extended until the choice response was logged).
+
+Further, we modified the new duration to model the BOLD HRF by setting the new duration to 0 seconds (stick-function).
+ 
 # **fMRI Analysis workflow** 
 ## Preprocessing
 
