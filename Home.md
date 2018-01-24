@@ -10,7 +10,11 @@ Subjects with poor fMRI data:
 # **Task Description**
 Subjects completed 2 runs each with 42 trials. During the trial, participants chose between receiving a smaller-sooner and a larger-later monetary reward.
 
-# **Analysis workflow** 
+# **Behavioral Data Analysis workflow**
+Since the task was original written in E-Prime, data preparation required initial manual manipulation.
+Although data provided was already in wide format, the script `eprime_long2wide.sh` can be used to convert each subject's E-Prime .txt output file.  
+
+# **fMRI Analysis workflow** 
 ## Preprocessing
 
 OpenNeuro FMRIPREP
