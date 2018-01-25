@@ -67,8 +67,15 @@ FILM pre-whitening was carried out for autocorrelation correction
 Event onsets were convolved with a double-gamma HRF
 EVs included a regressor for the mean (un-modulated) signal and a regressor for the parametric modulation of SV (both regressors with duration of 0sec [stick function].
 We applied temporal filtering & added the temporal derivative to the waveform.
+
+After first-level analysis is complete for all subjects, we ran the script `feat_prep.sh` to re-organize registration files to prevent additional interpolation and translation of voxels since fmriprep outputs are already warped to standard space.
+
+For a quick visual quality assessment, we ran the script `4_QA_lev1_maps.py`
+This script produces png files for each subject's z-statistical map at an arbitrary threshold (2.3) and a glass brain plot of the cope file (unthresholded). 
+
 ### Side notes on preprocessing
 Since denoising was already carried out, no need for motion correction.
-Since fmriprep data is already warped in standard space, only need to register data with 3 DOF to standard template. 
+Since fmriprep data is already warped in standard space, only need to register data with 3 DOF to standard template.
+FEAT design file prep was facilitated with the script `3_make_fsf_lev1.py` courtesy of Jeanette Mumford.
 ## Higher-level GLM analysis
 ...
