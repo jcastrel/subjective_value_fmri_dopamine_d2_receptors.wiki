@@ -67,7 +67,7 @@ FILM pre-whitening was carried out for autocorrelation correction
 Event onsets were convolved with a double-gamma HRF
 EVs included a regressor for the mean (un-modulated) signal and a regressor for the parametric modulation of SV (both regressors with duration of 0sec [stick function].
 We applied temporal filtering & added the temporal derivative to the waveform.
-###Side notes on preprocessing
+### Side notes on preprocessing
 Since denoising was already carried out, no need for motion correction.
 Since fmriprep data is already warped in standard space, only need to register data with 3 DOF to standard template. 
 ## Higher-level GLM analysis
