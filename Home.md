@@ -10,7 +10,7 @@ Subjects with poor fMRI data:
 # **Task Description**
 Subjects completed 2 runs each with 42 trials. During the trial, participants chose between receiving a smaller-sooner and a larger-later monetary reward.
 
-# **Behavioral Data Analysis workflow**
+# **Behavioral Data Analysis Workflow**
 
 ##Raw data prep 
 Since the task was original written in E-Prime, data preparation required initial manual manipulation.
@@ -40,7 +40,7 @@ After initial runs and timeseries visualization, we determined that peak BOLD si
 
 Further, we modified the new duration to model the BOLD HRF by setting the new duration to 0 seconds (stick-function).
  
-# **fMRI Analysis workflow** 
+# **fMRI Analysis Workflow** 
 ## Preprocessing
 
 OpenNeuro FMRIPREP
@@ -58,4 +58,17 @@ A simple bash wrapper script (`denoise.sh`) runs the denoiser package tools for 
 Specifically, in this sample we scrubbed the data for 10 fmriprep confounds: CSF, White Matter, stdDVARS, Framewise Displacement, and 6 motion parameters (rotations & translations in directions X, Y, and Z).
 
 ## First-level GLM analysis
+FSL FEAT was run for each subject with "Fixed Effects" to combine the runs within subjects. 
+Settings:
+High-pass filter cutoff= 100s & High-pass temporal filtering
+TR = 2s
+Spatial Smoothing = 5mm FWHM
+FILM pre-whitening was carried out for autocorrelation correction
+Event onsets were convolved with a double-gamma HRF
+EVs included a regressor for the mean (un-modulated) signal and a regressor for the parametric modulation of SV (both regressors with duration of 0sec [stick function].
+We applied temporal filtering & added the temporal derivative to the waveform.
+###Side notes on preprocessing
+Since denoising was already carried out, no need for motion correction.
+Since fmriprep data is already warped in standard space, only need to register data with 3 DOF to standard template. 
 ## Higher-level GLM analysis
+...
