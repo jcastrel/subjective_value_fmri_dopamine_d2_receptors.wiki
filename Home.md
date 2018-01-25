@@ -2,8 +2,8 @@ Welcome to the selfreg_analysis wiki!
 
 # **Study population**
 Total # of subjects: 25
-Ages:
-Sex:
+Ages: 18-24
+Sex: 1:1 Male:Female
 
 Subjects with poor fMRI data: 
 
