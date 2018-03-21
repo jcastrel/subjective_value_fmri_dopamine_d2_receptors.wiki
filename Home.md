@@ -85,7 +85,7 @@ Mixed-effects group analyses using FSL FLAME 1 (FMRIB's local analysis of mixed 
 Small-volume corrected thresholding:
 Analysis in pre-defined ROIs with threshold-free cluster-enhancement (TFCE) option in the Randomise permutation-testing tool (v2.9) in FSL (http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Randomise36) with 5000 permutations. The significance threshold was set at P < 0.05, FWE-corrected for multiple comparisons. 
 
-###List of effects tested
+### List of effects tested
 * Mean Effect of Subjective Value (parametric modulation) - Whole Brain
 * Whole Brain analysis of ventral striatum DRD2
 * Small-volume corrected (SVC) analysis of ventral striatum in medial prefrontal cortex (mPFC) ROI
