@@ -79,8 +79,15 @@ Since denoising was already carried out, no need for motion correction.
 Since fmriprep data is already warped in standard space, only need to register data with 3 DOF to standard template.
 FEAT design file prep was facilitated with the script `3_make_fsf_lev1.py` courtesy of Jeanette Mumford.
 ## Higher-level GLM analysis
-### Mean Effect of Subjective Value (parametric modulation) - Whole Brain
-### Whole Brain analysis of ventral striatum DRD2
-### Small-volume corrected (SVC) analysis of ventral striatum in medial prefrontal cortex (mPFC) ROI
-### Exploratory analysis 1: Whole Brain & mPFC SVC analysis of amygdala DRD2
-### Exploratory analysis 2: Whole Brain & Striatal SVC analysis of midbrain DRD2
+Whole brain analysis thresholding:
+Mixed-effects group analyses using FSL FLAME 1 (FMRIB's local analysis of mixed effects) tool, thresholded using clusters determined by Z> 2.3 and a whole-brain corrected, family wise error (FWE) cluster significance threshold of P = 0.05
+
+Small-volume corrected thresholding:
+Analysis in pre-defined ROIs with threshold-free cluster-enhancement (TFCE) option in the Randomise permutation-testing tool (v2.9) in FSL (http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Randomise36) with 5000 permutations. The significance threshold was set at P < 0.05, FWE-corrected for multiple comparisons. 
+
+###List of effects tested
+* Mean Effect of Subjective Value (parametric modulation) - Whole Brain
+* Whole Brain analysis of ventral striatum DRD2
+* Small-volume corrected (SVC) analysis of ventral striatum in medial prefrontal cortex (mPFC) ROI
+* Exploratory analysis 1: Whole Brain & mPFC SVC analysis of amygdala DRD2
+* Exploratory analysis 2: Whole Brain & Striatal SVC analysis of midbrain DRD2
