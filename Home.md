@@ -6,7 +6,7 @@ Ages: 18-24
 Sex: 1:1 Male:Female
 
 Subjects with poor fMRI data: 2018, 2019, 2032
-Subjects with only one run: 2003, 2021
+Subjects with only one run: 2021
 
 # **Task Description**
 Subjects completed 2 runs each with 42 trials. During the trial, participants chose between receiving a smaller-sooner and a larger-later monetary reward.
