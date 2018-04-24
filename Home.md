@@ -86,8 +86,9 @@ Small-volume corrected thresholding:
 Analysis in pre-defined ROIs with threshold-free cluster-enhancement (TFCE) option in the Randomise permutation-testing tool (v2.9) in FSL (http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Randomise) with 5000 permutations. The significance threshold was set at P < 0.05, FWE-corrected for multiple comparisons. 
 
 ### List of effects tested
-* Mean Effect of Subjective Value (parametric modulation) - Whole Brain
-* Whole Brain analysis of ventral striatum DRD2
-* Small-volume corrected (SVC) analysis of ventral striatum in medial prefrontal cortex (mPFC) ROI
-* Exploratory analysis 1: Whole Brain & mPFC SVC analysis of amygdala DRD2
-* Exploratory analysis 2: Whole Brain & Striatal SVC analysis of midbrain DRD2
+* Mean Effect of Subjective Value (parametric modulation) - Whole Brain, FSL FLAME
+First run these:
+* Linear regression of ventral striatum D2 on a priori ROI parameter estimates from mPFC
+* Linear regression of vstr/midbrain D2 ratio on a priori ROI parameter estimates from Ventral Striatum 
+Then:
+* Whole Brain analysis of ventral striatum DRD2 - Whole Brain, FSL FLAME
