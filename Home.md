@@ -1,4 +1,4 @@
-Welcome to the selfreg_analysis wiki!
+Welcome to the **Subjective Value fMRI - DRD2** analysis wiki!
 
 # **Study population**
 Total # of subjects: 25
