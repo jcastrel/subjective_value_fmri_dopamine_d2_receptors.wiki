@@ -82,9 +82,6 @@ FEAT design file prep was facilitated with the script `3_make_fsf_lev1.py` court
 Whole brain analysis thresholding:
 Mixed-effects group analyses using FSL FLAME 1 (FMRIB's local analysis of mixed effects) tool, thresholded using clusters determined by Z> 2.3 and a whole-brain corrected, family wise error (FWE) cluster significance threshold of P = 0.05
 
-Small-volume corrected thresholding:
-Analysis in pre-defined ROIs with threshold-free cluster-enhancement (TFCE) option in the Randomise permutation-testing tool (v2.9) in FSL (http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Randomise) with 5000 permutations. The significance threshold was set at P < 0.05, FWE-corrected for multiple comparisons. 
-
 ### List of effects tested
 #### First run these:
 * Mean Effect of Subjective Value (parametric modulation) - Whole Brain, FSL FLAME
