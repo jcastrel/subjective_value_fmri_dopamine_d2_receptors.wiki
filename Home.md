@@ -5,8 +5,8 @@ Total # of subjects: 25
 Ages: 18-24
 Sex: 1:1 Male:Female
 
-Subjects with poor fMRI data: 2001, 2018, 2019, 2032 <\>
-Subjects with only one fMRI run: 2021<\>
+Subjects with poor fMRI data: 2001, 2018, 2019, 2032 <br/>
+Subjects with only one fMRI run: 2021<br/>
 Subjects without fMRI data: 2026
 
 # **Task Description**
